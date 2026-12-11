@@ -2,23 +2,24 @@ package com.example.gamingbooster.privileged;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.util.regex.Pattern;
 
-/** A narrowly scoped Shizuku user service for display-size commands only. */
+/** Shizuku service limited to Android's per-package game downscaling controls. */
 public final class ResolutionUserService extends IResolutionService.Stub {
-    @Override public String readDisplaySize() { return run("wm", "size"); }
+    private static final Pattern PACKAGE = Pattern.compile("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+");
 
-    @Override public String setDisplaySize(int width, int height) {
-        if (width < 240 || height < 320 || width > 10000 || height > 10000) return "Résolution refusée : dimensions hors limites.";
-        return run("wm", "size", width + "x" + height);
+    @Override public String setGameScale(String packageName, int percent) {
+        if (!validPackage(packageName)) return "Nom de package invalide.";
+        if (percent < 70 || percent > 90 || percent % 5 != 0) return "Échelle non prise en charge.";
+        return run("cmd", "game", "downscale", String.format(java.util.Locale.ROOT, "%.2f", percent / 100.0), packageName);
     }
 
-    @Override public String resetDisplaySize(boolean hadOverride, int originalWidth, int originalHeight) {
-        if (hadOverride) {
-            if (originalWidth < 240 || originalHeight < 320 || originalWidth > 10000 || originalHeight > 10000) return "Restauration refusée : dimensions enregistrées invalides.";
-            return run("wm", "size", originalWidth + "x" + originalHeight);
-        }
-        return run("wm", "size", "reset");
+    @Override public String resetGameScale(String packageName) {
+        if (!validPackage(packageName)) return "Nom de package invalide.";
+        return run("cmd", "game", "downscale", "disable", packageName);
     }
+
+    private boolean validPackage(String name) { return name != null && PACKAGE.matcher(name).matches(); }
 
     private String run(String... command) {
         try {
@@ -29,8 +30,10 @@ public final class ResolutionUserService extends IResolutionService.Stub {
                 while ((line = reader.readLine()) != null) output.append(line).append('\n');
             }
             int exit = process.waitFor();
-            if (exit != 0) return "Échec de la commande Android (code " + exit + "). " + output.toString().trim();
-            return output.toString().trim();
+            String result = output.toString().trim();
+            if (exit != 0) return "Échec de la commande Android (code " + exit + "). " + result;
+            if (result.toLowerCase(java.util.Locale.ROOT).contains("unknown command") || result.toLowerCase(java.util.Locale.ROOT).contains("invalid")) return "Cette version d’Android ne permet pas ce réglage par jeu. " + result;
+            return result.isEmpty() ? "Réglage appliqué." : result;
         } catch (Exception e) {
             return "Commande indisponible sur cet appareil : " + e.getClass().getSimpleName();
         }

@@ -1,8 +1,7 @@
 package com.example.gamingbooster.privileged;
 
 interface IResolutionService {
-    String readDisplaySize() = 1;
-    String setDisplaySize(int width, int height) = 2;
-    String resetDisplaySize(boolean hadOverride, int originalWidth, int originalHeight) = 3;
+    String setGameScale(String packageName, int percent) = 1;
+    String resetGameScale(String packageName) = 2;
     void destroy() = 16777114;
 }

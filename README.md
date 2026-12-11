@@ -16,9 +16,9 @@ Une compilation debug peut aussi être lancée avec `gradlew.bat assembleDebug` 
 - Écran Performance avec l’état thermique Android lorsqu’il est disponible. Les valeurs CPU et FPS ne sont pas inventées.
 - Ajout d’applications lançables comme profils, préférences enregistrées localement et lancement du jeu.
 - Conseils graphiques à appliquer dans le jeu. Android ne permet pas à cette application de modifier les réglages internes d’un jeu tiers.
-- Réglage avancé facultatif de la résolution d’écran par Shizuku : l’utilisateur autorise l’accès, choisit une échelle, puis lance un jeu. La valeur d’origine est enregistrée et restaurée au retour dans Gaming Booster ; un bouton de restauration reste disponible.
+- Réglage facultatif de l’échelle de rendu d’un jeu par Shizuku. Sur les appareils compatibles, Android applique la réduction au package choisi, sans changer la résolution de l’interface du téléphone. Le réglage est réinitialisé au retour dans Gaming Booster.
 - Raccourcis vers les réglages système. L’accès Ne pas déranger est demandé uniquement quand l’utilisateur ouvre ce réglage et n’est jamais activé automatiquement.
 
-Le réglage Shizuku demande d’installer et de démarrer l’application Shizuku (Android 11+ : débogage sans fil), puis d’autoriser Gaming Booster. Il utilise uniquement des opérations fixes de lecture, réglage et restauration de `wm size` ; aucune commande arbitraire n’est acceptée. L’échelle modifie la résolution système pendant la session et peut affecter l’interface du téléphone. Le support dépend du fabricant.
+Le réglage Shizuku demande Android 12 ou plus, Shizuku démarré (Android 11+ : débogage sans fil) et l’autorisation de Gaming Booster. Il utilise uniquement la commande Android fixe `cmd game downscale` pour le package du jeu puis sa commande de réinitialisation ; aucune commande arbitraire n’est acceptée. La fonctionnalité dépend de la version Android, du fabricant et du jeu. Le jeu peut nécessiter un redémarrage pour refléter le changement.
 
 La compilation nécessite le SDK Android 35. L’application Gaming Booster ne demande pas la permission Internet et ne transmet aucune donnée. Aucune télémétrie ni aucun backend ne sont utilisés.

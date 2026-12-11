@@ -1,0 +1,5 @@
+<resources>
+    <color name="ink">#0B1020</color><color name="surface">#151E33</color><color name="surface_alt">#1D2942</color>
+    <color name="blue">#4F8CFF</color><color name="cyan">#35D6D0</color><color name="white">#F4F7FF</color>
+    <color name="muted">#9AA8C2</color><color name="green">#66D6A6</color><color name="orange">#FFBE6B</color>
+</resources>

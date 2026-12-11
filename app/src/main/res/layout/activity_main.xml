@@ -1,0 +1,15 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/ink">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:paddingHorizontal="20dp">
+        <TextView android:id="@+id/brand" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="NEXUS  /  BOOST" android:textColor="@color/white" android:textStyle="bold" android:textSize="14sp" android:letterSpacing="0.08"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="●  HORS LIGNE" android:textColor="@color/cyan" android:textSize="11sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <ScrollView android:id="@+id/scroller" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:clipToPadding="false" android:paddingBottom="16dp">
+        <LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingTop="12dp" android:paddingBottom="24dp"/>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:orientation="horizontal" android:gravity="center" android:background="@color/surface">
+        <TextView android:id="@+id/nav_home" style="@style/NavItem" android:text="⌂\nAccueil"/>
+        <TextView android:id="@+id/nav_performance" style="@style/NavItem" android:text="◉\nPerf."/>
+        <TextView android:id="@+id/nav_games" style="@style/NavItem" android:text="▣\nJeux"/>
+        <TextView android:id="@+id/nav_settings" style="@style/NavItem" android:text="⚙\nRéglages"/>
+    </LinearLayout>
+</LinearLayout>

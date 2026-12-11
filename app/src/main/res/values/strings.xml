@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Gaming Booster</string>
+    <string name="tab_home">Accueil</string><string name="tab_performance">Performance</string>
+    <string name="tab_games">Jeux</string><string name="tab_settings">Réglages</string>
+    <string name="offline">100 % hors ligne</string><string name="prepare">Préparer le jeu</string>
+    <string name="graphics">Graphismes</string>
+</resources>
